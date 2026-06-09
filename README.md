@@ -39,13 +39,13 @@ A fast, privacy-first screen + camera recorder. No account, no uploads, instant 
 ## Architecture
 
 ```
-manifest.json       MV3 extension manifest
-background.js       Service worker — state, window lifecycle, badge
-popup.html/js/css   Toolbar popup — mode selector, start/stop
-recorder.html/js/css Full recording UI (setup → recording → preview)
+icons/                   Generated icon files
+manifest.json            MV3 extension manifest
+create-icons.js          Node.js PNG icon generator (no npm required)
+background.js            Service worker — state, window lifecycle, badge
+popup.html/js/css        Toolbar popup — mode selector, start/stop
+recorder.html/js/css     Full recording UI (setup → recording → preview)
 permissions.html/js/css  One-time camera/mic onboarding page
-create-icons.js     Node.js PNG icon generator (no npm required)
-icons/              Generated icon files
 ```
 
 ### Recording pipeline
@@ -68,20 +68,6 @@ getUserMedia()     →  camera + mic MediaStream
 
 Chromium's security model prevents popups and offscreen documents from triggering the camera/microphone permission prompt. The `permissions.html` page opens as a full browser tab (a "real" page context) so the prompt appears correctly. Once granted on this page, the permission is remembered by the browser for subsequent `getUserMedia` calls from the extension's recorder window.
 
-## Browser Compatibility
-
-| Browser | Supported |
-|---------|-----------|
-| Chrome 109+ | ✅ |
-| Edge 109+ (Chromium) | ✅ |
-| Brave | ✅ |
-| Firefox | ⚠️ MV3 partial support |
-| Safari | ❌ |
-
 ## Privacy
 
 All recordings stay entirely on your device. SnapRecord contains no analytics, no remote endpoints, and no data collection of any kind.
-
-## License
-
-MIT
