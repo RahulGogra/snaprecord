@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapRecord</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- ── Idle state ── -->
+  <div id="idle-view">
+    <header>
+      <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" fill="#6366f1"/>
+          <circle cx="12" cy="12" r="4" fill="white"/>
+          <circle cx="12" cy="12" r="2" fill="#6366f1"/>
+        </svg>
+        <span>SnapRecord</span>
+      </div>
+    </header>
+
+    <section class="mode-section">
+      <label class="section-label">Recording Mode</label>
+      <div class="mode-grid">
+        <button class="mode-btn active" data-mode="screen-camera">
+          <span class="mode-icon">🖥️📷</span>
+          <span>Screen + Camera</span>
+        </button>
+        <button class="mode-btn" data-mode="screen-only">
+          <span class="mode-icon">🖥️</span>
+          <span>Screen Only</span>
+        </button>
+        <button class="mode-btn" data-mode="camera-only">
+          <span class="mode-icon">📷</span>
+          <span>Camera Only</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="toggles-section">
+      <label class="section-label">Audio</label>
+      <div class="toggle-row">
+        <div class="toggle-item">
+          <label class="toggle">
+            <input type="checkbox" id="mic-toggle" checked />
+            <span class="slider"></span>
+          </label>
+          <span>Microphone</span>
+        </div>
+        <div class="toggle-item">
+          <label class="toggle">
+            <input type="checkbox" id="sysaudio-toggle" checked />
+            <span class="slider"></span>
+          </label>
+          <span>System Audio</span>
+        </div>
+      </div>
+    </section>
+
+    <button id="start-btn" class="primary-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <circle cx="12" cy="12" r="10"/>
+        <circle cx="12" cy="12" r="4" fill="white"/>
+      </svg>
+      Start Recording
+    </button>
+
+    <footer>
+      <button id="permissions-btn" class="link-btn">Reset Permissions</button>
+    </footer>
+  </div>
+
+  <!-- ── Recording state ── -->
+  <div id="recording-view" style="display:none">
+    <header>
+      <div class="logo">
+        <span class="rec-dot"></span>
+        <span>Recording…</span>
+      </div>
+      <span id="popup-timer" class="timer-badge">0:00</span>
+    </header>
+
+    <div class="rec-actions">
+      <button id="stop-btn" class="danger-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+        Stop Recording
+      </button>
+      <button id="open-recorder-btn" class="secondary-btn">Open Recorder</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
